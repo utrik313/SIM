@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "Smart Job Applier",
+  "description": "Analyze job listings against your resume and streamline job applications safely.",
+  "version": "1.0.0",
+  "action": {
+    "default_title": "Smart Job Applier",
+    "default_popup": "popup/popup.html"
+  },
+  "background": {
+    "service_worker": "background/background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.linkedin.com/*",
+    "https://*.linkedin.com/*",
+    "https://www.naukri.com/*",
+    "https://*.indeed.com/*",
+    "https://www.hirist.com/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.linkedin.com/*",
+        "https://*.linkedin.com/*",
+        "https://www.naukri.com/*",
+        "https://*.indeed.com/*",
+        "https://www.hirist.com/*"
+      ],
+      "js": [
+        "utils/dom-utils.js",
+        "utils/extractors.js",
+        "content/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "assets/*"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}
