@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Job Applier</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="card">
+      <header>
+        <h1>Smart Job Applier</h1>
+        <p id="jobMeta">Waiting for analysis...</p>
+      </header>
+
+      <section class="score">
+        <span>Match Score</span>
+        <strong id="matchScore">--%</strong>
+      </section>
+
+      <section>
+        <h2>Top Required Skills</h2>
+        <div id="requiredSkills" class="chips"></div>
+      </section>
+
+      <section>
+        <h2>Required vs My Skills</h2>
+        <div class="split">
+          <div>
+            <h3>Required</h3>
+            <ul id="requiredList"></ul>
+          </div>
+          <div>
+            <h3>My Skills</h3>
+            <ul id="mySkillsList"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="recommendation">
+        <span>Recommendation</span>
+        <strong id="recommendationBadge">--</strong>
+      </section>
+
+      <div class="actions">
+        <button id="analyzeBtn">Analyze Job</button>
+        <button id="autoFillBtn">Auto Fill Application</button>
+        <button id="smartApplyBtn" class="primary">Smart Apply</button>
+      </div>
+
+      <p id="statusText" class="status"></p>
+    </main>
+
+    <script src="popup.js" type="module"></script>
+  </body>
+</html>
